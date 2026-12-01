@@ -172,7 +172,7 @@ export function FeaturedProjectsSection() {
           className="relative pt-10 pb-16 min-h-[580px] sm:min-h-[620px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
         >
           {/* Cards Curved Layout Container */}
-          <div className="relative w-full max-w-5xl h-[520px] flex items-center justify-center">
+          <div className="relative w-full max-w-5xl h-[540px] flex items-center justify-center">
             {projects.map((project, idx) => {
               let offset = idx - activeIndex;
 
@@ -259,7 +259,7 @@ export function FeaturedProjectsSection() {
                   </div>
 
                   {/* Card Body Info */}
-                  <div className="p-6 space-y-4 text-left flex flex-col justify-between h-[280px]">
+                  <div className="p-6 space-y-3 text-left flex flex-col justify-between h-[296px]">
                     <div className="space-y-2">
                       <h3 className="text-lg font-extrabold text-white leading-snug line-clamp-2 group-hover:text-emerald-300">
                         {project.title}
@@ -280,15 +280,15 @@ export function FeaturedProjectsSection() {
 
                       <div className="flex items-center justify-between gap-2">
                         {project.beneficiaries && (
-                          <div className="flex items-center gap-1.5">
-                            <Users className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                            <span>{project.beneficiaries}</span>
+                          <div className="flex items-start gap-1.5 min-w-0">
+                            <Users className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <span className="line-clamp-2">{project.beneficiaries}</span>
                           </div>
                         )}
                         {project.timeline && (
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-1.5 shrink-0">
                             <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span className="text-slate-400">{project.timeline}</span>
+                            <span className="text-slate-400 whitespace-nowrap">{project.timeline}</span>
                           </div>
                         )}
                       </div>

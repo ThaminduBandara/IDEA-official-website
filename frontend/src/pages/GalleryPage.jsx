@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { galleryData } from '../data/galleryData';
 import { sanityClient, GALLERY_PAGE_QUERY, ALL_GALLERY_QUERY } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 // Helper to check if a URL points to an uploaded video file (e.g. Sanity asset, mp4, mov, webm)
 function isDirectVideoFile(url) {
@@ -100,16 +101,24 @@ export function GalleryPage() {
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
 
   // Live Sanity Data + Fallbacks
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('gallery_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('gallery_page')));
   const [items, setItems] = useState(galleryData);
 
   useEffect(() => {
     window.scrollTo(0, 0);
 
     // Fetch Banner & Stats from Sanity
-    sanityClient.fetch(GALLERY_PAGE_QUERY).then((res) => {
-      if (res) setPageData(res);
-    }).catch((err) => console.error('Error fetching gallery banner:', err));
+    sanityClient
+      .fetch(GALLERY_PAGE_QUERY)
+      .then((res) => {
+        if (res) {
+          setPageData(res);
+          setCachedHeroData('gallery_page', res);
+        }
+      })
+      .catch((err) => console.error('Error fetching gallery banner:', err))
+      .finally(() => setBannerReady(true));
 
     // Fetch Gallery Items from Sanity
     sanityClient.fetch(ALL_GALLERY_QUERY).then((res) => {
@@ -186,7 +195,9 @@ export function GalleryPage() {
     'Explore three decades of grassroots environmental action, renewable energy innovations, and community empowerment across Sri Lanka captured through photos and documentaries.';
   const heroBgImage =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80'
+      : '');
 
   const statsCards = pageData?.statsCards || [
     { title: '500+ Field Photos', subtitle: 'Grassroots visual archives', icon: 'camera' },
@@ -209,11 +220,13 @@ export function GalleryPage() {
       <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-slate-900 overflow-hidden text-white">
         {/* Background Image & Contrast Gradients */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBgImage}
-            alt="Gallery Header Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBgImage && (
+            <img
+              src={heroBgImage}
+              alt="Gallery Header Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />
         </div>

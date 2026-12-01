@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { technologiesData } from '../data/technologiesData';
 import { sanityClient, TECHNOLOGIES_PAGE_QUERY, ALL_TECHNOLOGIES_QUERY } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -78,7 +79,8 @@ const defaultStatsCards = [
 
 export function TechnologiesPage() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('technologies_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('technologies_page')));
   const [technologiesList, setTechnologiesList] = useState(technologiesData);
   const [selectedTech, setSelectedTech] = useState(null);
 
@@ -100,10 +102,14 @@ export function TechnologiesPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('technologies_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching Technologies page data from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
 
     // 2. Fetch Technologies List
@@ -137,7 +143,9 @@ export function TechnologiesPage() {
     "Discover IDEA's field-proven technological innovations in biomass energy, clean household cooking, solar thermal systems, and decentralized rural power.";
   const heroBgImage =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2000&q=80'
+      : '');
   const statsCards =
     pageData?.statsCards && pageData.statsCards.length > 0
       ? pageData.statsCards
@@ -162,11 +170,13 @@ export function TechnologiesPage() {
       {/* 1. HERO HEADER SECTION */}
       <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-slate-900 overflow-hidden text-white">
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBgImage}
-            alt="Renewable Energy Technologies Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBgImage && (
+            <img
+              src={heroBgImage}
+              alt="Renewable Energy Technologies Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />
         </div>

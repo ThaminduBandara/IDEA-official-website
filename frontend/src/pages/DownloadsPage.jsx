@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { downloadsData } from '../data/downloadsData';
 import { sanityClient, DOWNLOADS_PAGE_QUERY, ALL_DOWNLOADS_QUERY } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 const fallbackStats = [
   {
@@ -39,7 +40,8 @@ const fallbackStats = [
 ];
 
 export function DownloadsPage() {
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('downloads_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('downloads_page')));
   const [downloadsList, setDownloadsList] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -54,10 +56,14 @@ export function DownloadsPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('downloads_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching Downloads Page header from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
 
     // Fetch live Downloads items
@@ -188,7 +194,9 @@ export function DownloadsPage() {
 
   const heroBg =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=2000&q=80'
+      : '');
 
   const stats =
     pageData?.statsCards && pageData.statsCards.length > 0
@@ -203,11 +211,13 @@ export function DownloadsPage() {
         
         {/* Real High-Resolution Background Image Layer */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="IDEA Environmental Research & Downloads Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBg && (
+            <img
+              src={heroBg}
+              alt="IDEA Environmental Research & Downloads Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           {/* Dark gradient tint overlay for clean text contrast */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />

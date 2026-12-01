@@ -11,6 +11,7 @@ import {
   ALL_TRAINING_PROGRAMS_QUERY, 
   ALL_TRAINEE_STORIES_QUERY 
 } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -60,7 +61,8 @@ const defaultStatsCards = [
 
 export function TrainingPage() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('training_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('training_page')));
   const [programsList, setProgramsList] = useState(trainingProgramsData);
   const [storiesList, setStoriesList] = useState(traineeStoriesData);
   const [selectedProgram, setSelectedProgram] = useState(null);
@@ -83,10 +85,14 @@ export function TrainingPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('training_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching Training page data from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
 
     // 2. Fetch Training Programs
@@ -132,7 +138,9 @@ export function TrainingPage() {
     'Developing grassroots skills, certifying local artisans, and nurturing the next generation of environmental researchers across Sri Lanka.';
   const heroBgImage =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=2000&q=80'
+      : '');
   const statsCards =
     pageData?.statsCards && pageData.statsCards.length > 0
       ? pageData.statsCards
@@ -163,11 +171,13 @@ export function TrainingPage() {
       {/* 1. HERO HEADER SECTION */}
       <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-slate-900 overflow-hidden text-white">
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBgImage}
-            alt="Training & Capacity Building Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBgImage && (
+            <img
+              src={heroBgImage}
+              alt="Training & Capacity Building Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />
         </div>

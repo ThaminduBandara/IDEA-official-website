@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { newsData } from '../data/newsData';
 import { sanityClient, NEWS_PAGE_QUERY, ALL_NEWS_QUERY } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 // Helper to render icon for news page stat cards
 function renderNewsStatIcon(iconName) {
@@ -39,7 +40,8 @@ function renderNewsStatIcon(iconName) {
 
 export function NewsPage() {
   const [newsList, setNewsList] = useState(newsData);
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('news_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('news_page')));
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedType, setSelectedType] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -56,10 +58,14 @@ export function NewsPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('news_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching News page banner from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
 
     // 2. Fetch All News & Events items
@@ -83,7 +89,9 @@ export function NewsPage() {
     "Stay updated with IDEA's latest activities, workshops, press releases, and contributions to sustainable development across Sri Lanka.";
   const heroBg =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80'
+      : '');
 
   const defaultStats = [
     {
@@ -137,11 +145,13 @@ export function NewsPage() {
       <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-slate-900 overflow-hidden text-white">
         {/* Real High-Resolution Background Image Layer */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="IDEA Sustainable Field Projects & News Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBg && (
+            <img
+              src={heroBg}
+              alt="IDEA Sustainable Field Projects & News Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           {/* Subtle dark gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />

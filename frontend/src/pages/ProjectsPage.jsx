@@ -13,6 +13,7 @@ import {
   ALL_PROJECTS_QUERY, 
   ALL_COMPLETED_PROJECTS_QUERY 
 } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -60,8 +61,9 @@ export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Page Header Banner Data from Sanity
-  const [pageData, setPageData] = useState(null);
+  // Page Header Banner Data from Sanity (with sessionStorage cache to avoid fallback flash)
+  const [pageData, setPageData] = useState(() => getCachedHeroData('projects_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('projects_page')));
   // Projects List Data from Sanity
   const [projectsList, setProjectsList] = useState(projectsData);
   const [completedList, setCompletedList] = useState(completedProjectsData);
@@ -145,10 +147,14 @@ export function ProjectsPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('projects_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching Projects page banner from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
 
     // 2. Fetch Projects List
@@ -196,7 +202,9 @@ export function ProjectsPage() {
     "Discover IDEA's impactful initiatives in sustainable development, renewable energy, bio-mass cooking, and environmental conservation across Sri Lanka and South Asia.";
   const heroBg =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80'
+      : '');
 
   const defaultStats = [
     {
@@ -255,11 +263,13 @@ export function ProjectsPage() {
       <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-slate-900 overflow-hidden text-white">
         {/* Real High-Resolution Background Image */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="IDEA Sustainable Field Projects Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBg && (
+            <img
+              src={heroBg}
+              alt="IDEA Sustainable Field Projects Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           {/* Subtle dark gradient overlay to ensure text contrast while preserving image vibrancy */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />

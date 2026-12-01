@@ -17,6 +17,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { sanityClient, CONTACT_PAGE_QUERY } from '../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
 
 const fallbackStats = [
   {
@@ -56,7 +57,8 @@ const fallbackFaqs = [
 ];
 
 export function ContactPage() {
-  const [pageData, setPageData] = useState(null);
+  const [pageData, setPageData] = useState(() => getCachedHeroData('contact_page'));
+  const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('contact_page')));
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -78,10 +80,14 @@ export function ContactPage() {
       .then((data) => {
         if (data) {
           setPageData(data);
+          setCachedHeroData('contact_page', data);
         }
       })
       .catch((err) => {
         console.error('Error fetching Contact Page data from Sanity:', err);
+      })
+      .finally(() => {
+        setBannerReady(true);
       });
   }, []);
 
@@ -169,7 +175,9 @@ export function ContactPage() {
 
   const heroBg =
     pageData?.backgroundImage ||
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80';
+    (bannerReady
+      ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=80'
+      : '');
 
   const stats =
     pageData?.statsCards && pageData.statsCards.length > 0
@@ -189,11 +197,13 @@ export function ContactPage() {
         
         {/* Real High-Resolution Background Image Layer */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="IDEA Kandy Kundasale Office Environment Background"
-            className="w-full h-full object-cover object-center"
-          />
+          {heroBg && (
+            <img
+              src={heroBg}
+              alt="IDEA Kandy Kundasale Office Environment Background"
+              className="w-full h-full object-cover object-center"
+            />
+          )}
           {/* Dark gradient tint overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/65 z-10" />
           <div className="absolute inset-0 bg-black/20 z-10" />

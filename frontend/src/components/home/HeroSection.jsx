@@ -5,6 +5,7 @@ import {
   ChevronLeft, ChevronRight, Landmark, Building2, Globe, Leaf 
 } from 'lucide-react';
 import { sanityClient } from '../../sanityClient';
+import { getCachedHeroData, setCachedHeroData } from '../../utils/heroBannerCache';
 
 // Donor & Partner Organizations from the Completed Projects Archive Table
 const PARTNER_ORGANIZATIONS = [
@@ -61,7 +62,7 @@ const DEFAULT_SLIDES = [
 ];
 
 export function HeroSection() {
-  const [slides, setSlides] = useState(DEFAULT_SLIDES);
+  const [slides, setSlides] = useState(() => getCachedHeroData('home_hero_slides') || []);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlideIndex, setPrevSlideIndex] = useState(0);
   const [direction, setDirection] = useState('next'); // 'next' or 'prev'
@@ -83,10 +84,14 @@ export function HeroSection() {
           const validSlides = sanitySlides.filter(s => s.url);
           if (validSlides.length > 0) {
             setSlides(validSlides);
+            setCachedHeroData('home_hero_slides', validSlides);
+            return;
           }
         }
+        setSlides((prev) => (prev.length > 0 ? prev : DEFAULT_SLIDES));
       } catch (err) {
         console.warn('Using default hero slides fallback:', err);
+        setSlides((prev) => (prev.length > 0 ? prev : DEFAULT_SLIDES));
       }
     }
     fetchHeroSlides();
@@ -171,12 +176,6 @@ export function HeroSection() {
 
         {/* Hero Foreground Content */}
         <div className="relative z-20 max-w-5xl mx-auto space-y-5 sm:space-y-6 text-left w-full">
-          
-          {/* Tagline Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-950/80 text-emerald-300 text-xs font-extrabold rounded-full border border-emerald-700/70 backdrop-blur-md shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-            <span>{slides[currentSlide]?.tagline || 'Pioneer of "Anagi" Stoves, Renewable Energy & Eco-Villages'}</span>
-          </div>
 
           {/* Headline */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[1.08] tracking-tight">

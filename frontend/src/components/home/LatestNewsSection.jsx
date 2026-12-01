@@ -166,11 +166,11 @@ export function LatestNewsSection() {
                   className="w-full shrink-0 flex-none grid grid-cols-1 lg:grid-cols-12 items-stretch"
                 >
                   {/* PROMINENT IMAGE CONTAINER (5 Columns) */}
-                  <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] overflow-hidden bg-slate-900">
+                  <div className="lg:col-span-5 relative h-[240px] sm:h-[300px] lg:h-[360px] overflow-hidden bg-slate-900">
                     <img
                       src={item.image}
                       alt={item.imageAlt}
-                      className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
+                      className="absolute inset-0 w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/20" />
                     
@@ -191,7 +191,7 @@ export function LatestNewsSection() {
                   </div>
 
                   {/* SYNCED NEWS & EVENT DETAILS (7 Columns) */}
-                  <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-white">
+                  <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5 bg-white">
                     {/* Top Row: Date & Opportunity Type Badges */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
