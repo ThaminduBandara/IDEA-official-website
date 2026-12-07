@@ -146,19 +146,15 @@ export function FeaturedProjectsSection() {
   };
 
   return (
-    <section className="relative w-full py-16 sm:py-24 bg-gradient-to-b from-slate-950 via-[#043927] to-slate-950 text-white overflow-hidden border-b border-[#00684a]/40">
-      {/* Background Ambient Glows & Grid Pattern */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#00684a]/25 blur-[120px] rounded-full pointer-events-none z-0" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[300px] bg-[#043927]/40 blur-[100px] rounded-full pointer-events-none z-0" />
-
+    <section className="relative w-full py-16 sm:py-24 bg-white text-slate-900 overflow-hidden border-b border-slate-200">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             Featured Projects
           </h2>
 
-          <p className="text-emerald-100/90 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
             Discover our latest impactful initiatives in sustainable development, renewable energy, and environmental conservation across Sri Lanka.
           </p>
         </div>
