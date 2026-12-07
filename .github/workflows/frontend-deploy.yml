@@ -72,16 +72,21 @@ jobs:
             echo "Hostinger FTP secrets not configured yet — skipping upload."
           fi
 
-      - name: Sync frontend/dist to Hostinger via FTP
+      - name: Sync frontend/dist to Hostinger via lftp
         if: steps.check_secrets.outputs.ready == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./frontend/dist/
-          server-dir: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
-          exclude: |
-            **/.git*
-            **/.DS_Store
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -u "$FTP_USER","$FTP_PASS" "$FTP_SERVER" <<EOF
+          set ftp:ssl-allow no
+          set ftp:passive-mode yes
+          set net:max-retries 5
+          set net:reconnect-interval-base 3
+          set net:timeout 30
+          mirror -R --delete --verbose --exclude-glob .git* --exclude-glob .DS_Store ./frontend/dist "$FTP_DIR"
+          bye
+          EOF
