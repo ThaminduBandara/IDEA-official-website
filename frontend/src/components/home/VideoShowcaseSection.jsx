@@ -157,15 +157,15 @@ export function VideoShowcaseSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white text-slate-700 text-xs font-semibold rounded-full border border-slate-200 shadow-sm">
-            <span>{badge}</span>
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00684a]">
+            {badge}
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
             {renderHeadline(mainHeadline)}
           </h2>
 
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
+          <p className="max-w-2xl mx-auto text-slate-600 text-base sm:text-lg leading-relaxed">
             {subHeadline}
           </p>
         </div>
@@ -295,14 +295,14 @@ export function VideoShowcaseSection() {
             </div>
 
             {/* Order Hotline Box */}
-            <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
               <div className="space-y-1 text-center sm:text-left">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide block">
+                <span className="text-xs font-bold text-[#00684a] uppercase tracking-wide block">
                   {hotlineLabel}
                 </span>
                 <a 
                   href={`tel:${cleanPhone}`} 
-                  className="text-2xl sm:text-3xl font-bold text-slate-900 hover:text-[#00684a] transition-colors inline-flex items-center gap-2"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 hover:text-[#00684a] transition-colors inline-flex items-center gap-2"
                 >
                   <PhoneCall className="w-6 h-6 text-[#00684a]" />
                   <span>{hotlineNumber}</span>
