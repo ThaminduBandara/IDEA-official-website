@@ -72,14 +72,14 @@ jobs:
             echo "Hostinger FTP secrets not configured yet — skipping upload."
           fi
 
-      - name: Sync frontend/dist to Hostinger via FTPS
+      - name: Sync frontend/dist to Hostinger via FTP
         if: steps.check_secrets.outputs.ready == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           local-dir: ./frontend/dist/
           server-dir: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
           exclude: |
