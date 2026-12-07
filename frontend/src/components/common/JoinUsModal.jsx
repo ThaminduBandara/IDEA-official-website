@@ -84,6 +84,8 @@ export function JoinUsModal({ isOpen, onClose }) {
         },
         body: JSON.stringify({
           access_key: 'bcafe8ff-2a01-477b-8941-bfe0aeeb48fc',
+          Form: 'IDEA Community Membership Application',
+          Section: 'Join IDEA',
           name: `${formData.firstName} ${formData.lastName}`.trim(),
           email: formData.email,
           phone: formData.phone,
@@ -93,7 +95,7 @@ export function JoinUsModal({ isOpen, onClose }) {
           interests: formData.selectedInterests.length > 0 ? formData.selectedInterests.join(', ') : 'None selected',
           experience: formData.experience || 'Not provided',
           motivation: formData.motivation || 'Not provided',
-          subject: `[IDEA Community Application] - ${formData.firstName} ${formData.lastName} (${formData.district})`,
+          subject: `[IDEA | Join IDEA] Community Membership - ${formData.firstName} ${formData.lastName} (${formData.district})`,
           from_name: 'IDEA Website Community Application',
         }),
       });

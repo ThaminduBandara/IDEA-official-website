@@ -142,10 +142,12 @@ export function ContactPage() {
         },
         body: JSON.stringify({
           access_key: accessKey,
+          Form: 'IDEA Website Contact Inquiry',
+          Section: 'Contact Page',
           name: formData.fullName,
           email: formData.email,
           phone: formData.phone || 'Not provided',
-          subject: `[IDEA Website Inquiry] ${formData.subject} - from ${formData.fullName}`,
+          subject: `[IDEA | Contact Page] ${formData.subject} - ${formData.fullName}`,
           message: formData.message,
           from_name: 'IDEA Website Contact Form',
         }),
