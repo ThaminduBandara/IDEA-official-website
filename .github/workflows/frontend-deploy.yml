@@ -87,6 +87,8 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 3
           set net:timeout 30
-          mirror -R --delete --verbose --exclude-glob .git* --exclude-glob .DS_Store ./frontend/dist "$FTP_DIR"
+          lcd ./frontend/dist
+          cd "$FTP_DIR"
+          mirror -R --delete --verbose --exclude-glob .git* --exclude-glob .DS_Store . .
           bye
           EOF
