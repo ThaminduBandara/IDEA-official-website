@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { X, CheckCircle2, Heart, Sparkles, Send, UserCheck, ShieldCheck, Check } from 'lucide-react';
 
 export function JoinUsModal({ isOpen, onClose }) {
@@ -18,6 +18,13 @@ export function JoinUsModal({ isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const modalContentRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (isSubmitted && modalContentRef.current) {
+      modalContentRef.current.scrollTop = 0;
+    }
+  }, [isSubmitted]);
 
   if (!isOpen) return null;
 
@@ -132,6 +139,7 @@ export function JoinUsModal({ isOpen, onClose }) {
       
       {/* Inner Modal Dialog Card (e.stopPropagation prevents closing when clicking inside) */}
       <div
+        ref={modalContentRef}
         onClick={(e) => e.stopPropagation()}
         className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl shadow-black/40 border border-slate-200/80 relative p-5 sm:p-7 space-y-5 text-slate-800 my-auto transform transition-all duration-300"
       >
