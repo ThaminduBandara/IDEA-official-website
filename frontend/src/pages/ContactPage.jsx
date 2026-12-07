@@ -120,11 +120,11 @@ export function ContactPage() {
     setIsSubmitting(true);
     setErrorMessage('');
 
-    const accessKey = pageData?.web3FormsAccessKey?.trim() || '96ce0667-1aa6-415b-b4e1-14b2598bde18';
+    const accessKey = pageData?.web3FormsAccessKey?.trim() || 'bcafe8ff-2a01-477b-8941-bfe0aeeb48fc';
 
     // If no access key is configured, fall back to opening direct prefilled email
     if (!accessKey) {
-      const targetEmail = pageData?.emailAddress || 'idea.kandy@gmail.com';
+      const targetEmail = pageData?.emailAddress || 'info@idealk.org';
       const subjectLine = `[IDEA Website Inquiry] ${formData.subject} - ${formData.fullName}`;
       const emailBody = `Full Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nCategory: ${formData.subject}\n\nMessage:\n${formData.message}`;
       window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(emailBody)}`;
@@ -163,11 +163,11 @@ export function ContactPage() {
           message: '',
         });
       } else {
-        setErrorMessage(result.message || 'Something went wrong. Please check your Web3Forms access key or email idea.kandy@gmail.com directly.');
+        setErrorMessage(result.message || 'Something went wrong. Please check your Web3Forms access key or email info@idealk.org directly.');
       }
     } catch (err) {
       console.error('Web3Forms submit error:', err);
-      setErrorMessage('Could not send message. Please reach out to idea.kandy@gmail.com directly.');
+      setErrorMessage('Could not send message. Please reach out to info@idealk.org directly.');
     } finally {
       setIsSubmitting(false);
     }

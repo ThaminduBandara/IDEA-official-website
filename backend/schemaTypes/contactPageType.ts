@@ -240,8 +240,8 @@ export const contactPageType = defineType({
       name: 'web3FormsAccessKey',
       title: 'Web3Forms Access Key',
       type: 'string',
-      initialValue: '96ce0667-1aa6-415b-b4e1-14b2598bde18',
-      description: 'Your free Access Key from web3forms.com. Inquiries sent via the website contact form will be emailed directly to the inbox linked to this key (e.g. idea.kandy@gmail.com).',
+      initialValue: 'bcafe8ff-2a01-477b-8941-bfe0aeeb48fc',
+      description: 'Your free Access Key from web3forms.com. Inquiries sent via the website contact form will be emailed directly to the inbox linked to this key (e.g. info@idealk.org).',
     }),
   ],
   preview: {

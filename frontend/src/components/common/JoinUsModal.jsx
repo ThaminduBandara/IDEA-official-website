@@ -76,7 +76,7 @@ export function JoinUsModal({ isOpen, onClose }) {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: '96ce0667-1aa6-415b-b4e1-14b2598bde18',
+          access_key: 'bcafe8ff-2a01-477b-8941-bfe0aeeb48fc',
           name: `${formData.firstName} ${formData.lastName}`.trim(),
           email: formData.email,
           phone: formData.phone,
@@ -100,7 +100,7 @@ export function JoinUsModal({ isOpen, onClose }) {
       }
     } catch (err) {
       console.error('JoinUs application submission error:', err);
-      setErrorMessage('Could not deliver application. Please try again or email idea.kandy@gmail.com.');
+      setErrorMessage('Could not deliver application. Please try again or email info@idealk.org.');
     } finally {
       setIsSubmitting(false);
     }
