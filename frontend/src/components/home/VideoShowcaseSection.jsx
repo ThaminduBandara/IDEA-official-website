@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Play, Pause, Volume2, VolumeX, Sparkles, Flame, 
+  Play, Pause, Volume2, VolumeX, Flame,
   ArrowRight, Maximize2, CheckCircle2, PhoneCall
 } from 'lucide-react';
 import { sanityClient, MOBILE_KITCHEN_AD_QUERY } from '../../sanityClient';
@@ -67,7 +67,7 @@ export function VideoShowcaseSection() {
   const callButtonText = adData?.callButtonText || 'Call Now';
   const inquireButtonText = adData?.inquireButtonText || 'Inquire Online';
 
-  // Format headline with glowing gradient on key product phrase
+  // Highlight the product name with a single, restrained brand color.
   const renderHeadline = (headline) => {
     if (!headline) return null;
     const parts = headline.split(/(Mobile Kitchen|ජංගම මුළුතැන්ගෙය)/i);
@@ -75,7 +75,7 @@ export function VideoShowcaseSection() {
       return (
         <>
           {parts[0]}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-amber-300">
+          <span className="text-[#00684a]">
             {parts[1]}
           </span>
           {parts.slice(2).join('')}
@@ -151,29 +151,21 @@ export function VideoShowcaseSection() {
   return (
     <section 
       ref={containerRef}
-      className="relative w-full py-16 sm:py-24 bg-slate-950 text-white overflow-hidden border-b border-emerald-900/60"
+      className="relative w-full py-16 sm:py-24 bg-slate-50 text-slate-900 overflow-hidden border-b border-slate-200"
     >
-      {/* Ambient Radial Lighting Glows */}
-      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[700px] h-[400px] bg-[#00684a]/20 blur-[140px] rounded-full pointer-events-none z-0" />
-      <div className="absolute -bottom-10 right-10 w-[500px] h-[350px] bg-emerald-600/15 blur-[120px] rounded-full pointer-events-none z-0" />
-
-      {/* Atmospheric Grid Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(#059669_1px,transparent_1px)] [background-size:32px_32px] opacity-15 pointer-events-none z-0" />
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-950/90 text-emerald-300 text-xs font-extrabold rounded-full border border-emerald-700/80 backdrop-blur-md shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white text-slate-700 text-xs font-semibold rounded-full border border-slate-200 shadow-sm">
             <span>{badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
             {renderHeadline(mainHeadline)}
           </h2>
 
-          <p className="text-slate-300 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
             {subHeadline}
           </p>
         </div>
@@ -183,7 +175,7 @@ export function VideoShowcaseSection() {
           
           {/* Left Column: Portrait Video Player Showcase (5 cols) */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-xs sm:max-w-sm rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-500/40 bg-black group">
+            <div className="relative w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-black group">
               
               <div className="relative w-full aspect-9/16 bg-black flex items-center justify-center">
                 {/* HTML5 Video Element */}
@@ -206,12 +198,12 @@ export function VideoShowcaseSection() {
 
                 {/* Top Status Badges */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-emerald-300 text-[11px] font-bold border border-emerald-500/40 shadow-md">
-                    <span className={`w-2 h-2 rounded-full ${isInView && isPlaying ? 'bg-emerald-400 animate-ping' : 'bg-slate-400'}`}></span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium">
+                    <span className={`w-2 h-2 rounded-full ${isInView && isPlaying ? 'bg-emerald-400' : 'bg-slate-400'}`}></span>
                     <span>{isInView && isPlaying ? 'Autoplaying' : 'Scroll to Play'}</span>
                   </span>
 
-                  <span className="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-slate-300 text-[11px] font-bold border border-white/20 shadow-md">
+                  <span className="px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium">
                     HD Video
                   </span>
                 </div>
@@ -222,7 +214,7 @@ export function VideoShowcaseSection() {
                     onClick={togglePlay}
                     className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer z-10"
                   >
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#00684a] via-[#00875a] to-emerald-400 text-white flex items-center justify-center shadow-2xl border-2 border-emerald-300/80 hover:scale-110 active:scale-95 transition-all">
+                    <div className="w-14 h-14 rounded-full bg-[#00684a] text-white flex items-center justify-center shadow-md hover:bg-[#00563d] active:scale-95 transition-all">
                       <Play className="w-7 h-7 fill-current ml-1 text-white" />
                     </div>
                   </div>
@@ -232,28 +224,28 @@ export function VideoShowcaseSection() {
                 <div className="absolute bottom-4 left-3 right-3 flex items-center justify-between gap-2 z-20">
                   <button
                     onClick={togglePlay}
-                    className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 hover:border-emerald-400 transition-all shadow-md flex items-center justify-center cursor-pointer"
+                    className="p-2 rounded-lg bg-black/70 hover:bg-black/90 text-white transition-colors flex items-center justify-center cursor-pointer"
                     aria-label={isPlaying ? 'Pause' : 'Play'}
                   >
-                    {isPlaying ? <Pause className="w-4 h-4 text-emerald-400" /> : <Play className="w-4 h-4 fill-current text-emerald-400" />}
+                    {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                   </button>
 
                   <button
                     onClick={toggleSound}
-                    className={`flex-1 py-2 px-3 rounded-xl backdrop-blur-md border transition-all shadow-md flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
+                    className={`flex-1 py-2 px-3 rounded-lg border transition-colors flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer ${
                       isMuted
-                        ? 'bg-amber-500/30 border-amber-400/60 text-amber-200 hover:bg-amber-500/40'
-                        : 'bg-emerald-600/90 border-emerald-400 text-white hover:bg-emerald-500'
+                        ? 'bg-white/95 border-white text-slate-800 hover:bg-white'
+                        : 'bg-[#00684a] border-[#00684a] text-white hover:bg-[#00563d]'
                     }`}
                   >
                     {isMuted ? (
                       <>
-                        <VolumeX className="w-4 h-4 text-amber-300" />
+                        <VolumeX className="w-4 h-4" />
                         <span>Tap to Unmute Audio</span>
                       </>
                     ) : (
                       <>
-                        <Volume2 className="w-4 h-4 text-white" />
+                        <Volume2 className="w-4 h-4" />
                         <span>Audio Playing</span>
                       </>
                     )}
@@ -261,10 +253,10 @@ export function VideoShowcaseSection() {
 
                   <button
                     onClick={handleFullscreen}
-                    className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 hover:border-emerald-400 transition-all shadow-md flex items-center justify-center cursor-pointer"
+                    className="p-2 rounded-lg bg-black/70 hover:bg-black/90 text-white transition-colors flex items-center justify-center cursor-pointer"
                     aria-label="Fullscreen"
                   >
-                    <Maximize2 className="w-4 h-4 text-slate-200" />
+                    <Maximize2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -275,14 +267,14 @@ export function VideoShowcaseSection() {
           <div className="lg:col-span-7 space-y-6">
             
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
-                <Flame className="w-4 h-4 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-50 text-[#00684a] border border-emerald-100 text-xs font-semibold">
+                <Flame className="w-4 h-4" />
                 <span>{productBadge}</span>
               </div>
-              <h3 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              <h3 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
                 {productTitle}
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 {productDescription}
               </p>
             </div>
@@ -290,12 +282,12 @@ export function VideoShowcaseSection() {
             {/* Feature Bullets */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {sellingPoints.map((point, idx) => (
-                <div key={idx} className="bg-slate-900/70 border border-emerald-800/50 rounded-2xl p-4 space-y-1.5">
-                  <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div key={idx} className="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-slate-800 font-semibold text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-[#00684a] shrink-0" />
                     <span>{point.title}</span>
                   </div>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-slate-600">
                     {point.description}
                   </p>
                 </div>
@@ -303,19 +295,19 @@ export function VideoShowcaseSection() {
             </div>
 
             {/* Order Hotline Box */}
-            <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-2 border-emerald-500/50 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5">
               <div className="space-y-1 text-center sm:text-left">
-                <span className="text-xs font-extrabold text-amber-300 uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide block">
                   {hotlineLabel}
                 </span>
                 <a 
                   href={`tel:${cleanPhone}`} 
-                  className="text-2xl sm:text-3xl font-black text-white hover:text-emerald-300 transition-colors inline-flex items-center gap-2"
+                  className="text-2xl sm:text-3xl font-bold text-slate-900 hover:text-[#00684a] transition-colors inline-flex items-center gap-2"
                 >
-                  <PhoneCall className="w-6 h-6 text-emerald-400 animate-bounce" />
+                  <PhoneCall className="w-6 h-6 text-[#00684a]" />
                   <span>{hotlineNumber}</span>
                 </a>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-600">
                   {hotlineSubtext}
                 </p>
               </div>
@@ -323,14 +315,14 @@ export function VideoShowcaseSection() {
               <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
                 <a
                   href={`tel:${cleanPhone}`}
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00684a] hover:bg-[#00563d] text-white font-semibold text-sm rounded-lg transition-colors cursor-pointer"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>{callButtonText}</span>
                 </a>
                 <Link
                   to="/contact"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-white/20 font-bold text-sm rounded-xl transition-all cursor-pointer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm rounded-lg transition-colors cursor-pointer"
                 >
                   <span>{inquireButtonText}</span>
                   <ArrowRight className="w-4 h-4" />
