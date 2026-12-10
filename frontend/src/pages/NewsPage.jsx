@@ -7,6 +7,8 @@ import {
 import { newsData } from '../data/newsData';
 import { sanityClient, NEWS_PAGE_QUERY, ALL_NEWS_QUERY } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 // Helper to render icon for news page stat cards
 function renderNewsStatIcon(iconName) {
@@ -39,6 +41,7 @@ function renderNewsStatIcon(iconName) {
 }
 
 export function NewsPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'news']);
   const [newsList, setNewsList] = useState(newsData);
   const [pageData, setPageData] = useState(() => getCachedHeroData('news_page'));
   const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('news_page')));
@@ -66,6 +69,7 @@ export function NewsPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('page');
       });
 
     // 2. Fetch All News & Events items
@@ -78,8 +82,11 @@ export function NewsPage() {
       })
       .catch((err) => {
         console.error('Error fetching News list from Sanity:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('news');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   // Default Fallbacks for Hero Banner
   const heroBadge = pageData?.badge || '35+ Years Sustainable Impact • Est. 1990';
@@ -138,6 +145,8 @@ export function NewsPage() {
   });
 
   const featuredItem = newsList.find((item) => item.featured) || newsList[0];
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f7faf7] text-slate-800">

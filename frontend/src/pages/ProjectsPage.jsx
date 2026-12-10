@@ -14,6 +14,8 @@ import {
   ALL_COMPLETED_PROJECTS_QUERY 
 } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -44,6 +46,7 @@ function renderStatIcon(iconName) {
 export function ProjectsPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'projects', 'archive']);
 
   // Scroll to top or target hash section on mount/navigation
   useEffect(() => {
@@ -155,6 +158,7 @@ export function ProjectsPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('page');
       });
 
     // 2. Fetch Projects List
@@ -167,6 +171,9 @@ export function ProjectsPage() {
       })
       .catch((err) => {
         console.error('Error fetching Projects list from Sanity:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('projects');
       });
 
     // 3. Fetch Completed Projects Archive from Sanity
@@ -191,8 +198,11 @@ export function ProjectsPage() {
       })
       .catch((err) => {
         console.warn('Using static completed projects fallback:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('archive');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   // Default Fallbacks
   const heroBadge = pageData?.badge || '35+ Years Sustainable Impact • Est. 1990';
@@ -256,6 +266,8 @@ export function ProjectsPage() {
 
     return matchesCategory && (titleMatch || locationMatch || descMatch);
   });
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f8f5] text-slate-800">

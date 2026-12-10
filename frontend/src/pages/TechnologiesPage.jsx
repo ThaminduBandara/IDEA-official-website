@@ -7,6 +7,8 @@ import {
 import { technologiesData } from '../data/technologiesData';
 import { sanityClient, TECHNOLOGIES_PAGE_QUERY, ALL_TECHNOLOGIES_QUERY } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -78,6 +80,7 @@ const defaultStatsCards = [
 ];
 
 export function TechnologiesPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'technologies']);
   const [activeCategory, setActiveCategory] = useState('All');
   const [pageData, setPageData] = useState(() => getCachedHeroData('technologies_page'));
   const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('technologies_page')));
@@ -110,6 +113,7 @@ export function TechnologiesPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('page');
       });
 
     // 2. Fetch Technologies List
@@ -122,8 +126,11 @@ export function TechnologiesPage() {
       })
       .catch((err) => {
         console.error('Error fetching Technologies list from Sanity:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('technologies');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   // Compute category filters dynamically
   const categories = [
@@ -134,6 +141,8 @@ export function TechnologiesPage() {
   const filteredTechnologies = technologiesList.filter(
     (tech) => activeCategory === 'All' || tech.category === activeCategory
   );
+
+  if (isLoading) return <LoadingScreen />;
 
   // Fallbacks
   const heroBadge = pageData?.badge || '35+ Years of Renewable Energy Innovation • Est. 1990';

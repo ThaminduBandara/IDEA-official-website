@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { sanityClient, CONTACT_PAGE_QUERY } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 const fallbackStats = [
   {
@@ -57,6 +59,7 @@ const fallbackFaqs = [
 ];
 
 export function ContactPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['contact']);
   const [pageData, setPageData] = useState(() => getCachedHeroData('contact_page'));
   const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('contact_page')));
   const [formData, setFormData] = useState({
@@ -88,8 +91,9 @@ export function ContactPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('contact');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   const renderStatIcon = (iconName) => {
     switch (iconName) {
@@ -190,6 +194,8 @@ export function ContactPage() {
     pageData?.faqs && pageData.faqs.length > 0
       ? pageData.faqs.map((f) => ({ q: f.question, a: f.answer }))
       : fallbackFaqs;
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f7f5] text-slate-800">

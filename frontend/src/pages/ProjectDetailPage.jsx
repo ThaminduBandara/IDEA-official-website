@@ -3,10 +3,11 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   Home, ChevronRight, ChevronLeft, MapPin, Users, Clock, Award, ArrowLeft, 
   Target, TrendingUp, DollarSign, Handshake, Image as ImageIcon, Tag, 
-  Building2, CheckCircle2, Sparkles, Layers, Loader2 
+  Building2, CheckCircle2, Sparkles, Layers
 } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 import { sanityClient, ALL_PROJECTS_QUERY } from '../sanityClient';
+import { LoadingScreen } from '../components/common/LoadingScreen';
 
 export function ProjectDetailPage() {
   const { id } = useParams();
@@ -26,7 +27,8 @@ export function ProjectDetailPage() {
       ) || null
     );
   });
-  const [loading, setLoading] = useState(!currentProject);
+  const [loadedProjectId, setLoadedProjectId] = useState(null);
+  const loading = loadedProjectId !== id;
 
   // Scroll to top when page loads or ID changes
   useEffect(() => {
@@ -52,7 +54,6 @@ export function ProjectDetailPage() {
 
           if (found) {
             setCurrentProject(found);
-            setLoading(false);
           } else {
             const staticFound = projectsData.find(
               (p) =>
@@ -64,25 +65,19 @@ export function ProjectDetailPage() {
             if (staticFound) {
               setCurrentProject(staticFound);
             }
-            setLoading(false);
           }
-        } else {
-          setLoading(false);
         }
       })
       .catch((err) => {
         console.error('Error fetching projects from Sanity for details page:', err);
-        setLoading(false);
+      })
+      .finally(() => {
+        setLoadedProjectId(id);
       });
   }, [id]);
 
   if (loading || !currentProject) {
-    return (
-      <div className="w-full min-h-screen bg-[#f4f7f5] text-slate-800 pt-32 pb-20 px-6 flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-8 h-8 text-[#00684a] animate-spin" />
-        <p className="text-slate-600 text-sm font-semibold">Loading project details...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   const project = currentProject;

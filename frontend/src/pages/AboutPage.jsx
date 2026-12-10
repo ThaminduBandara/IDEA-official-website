@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Home, ChevronRight, Users, Eye, Target, Award, Newspaper, Mail, ArrowUpRight, Compass, Heart, Leaf, Zap, Phone, Briefcase, Sparkles, MapPin, X } from 'lucide-react';
 import ideaLogo from '../assets/logo.png';
 import { sanityClient } from '../sanityClient';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 const ICON_MAP = {
   Leaf: Leaf,
@@ -181,6 +183,7 @@ const DEFAULT_STAFF = [
 ];
 
 export function AboutPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['about']);
   const [aboutData, setAboutData] = useState({
     visionTitle: 'Our Vision',
     visionText: 'A society where every household has access to affordable, sustainable, and integrated development options—empowering people to live with dignity, harmony, and care for the environment.',
@@ -273,10 +276,12 @@ export function AboutPage() {
         }
       } catch (err) {
         console.warn('Using default about info fallback:', err);
+      } finally {
+        markTaskCompleted('about');
       }
     }
     fetchAbout();
-  }, []);
+  }, [markTaskCompleted]);
 
   // Scroll to top on page mount
   useEffect(() => {
@@ -329,6 +334,8 @@ export function AboutPage() {
       description: 'Get in touch directly with our Kundasale head office & voluntary staff team.'
     }
   ];
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f8f5] text-slate-800">

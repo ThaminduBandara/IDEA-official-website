@@ -20,6 +20,8 @@ import {
 import { downloadsData } from '../data/downloadsData';
 import { sanityClient, DOWNLOADS_PAGE_QUERY, ALL_DOWNLOADS_QUERY } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 const fallbackStats = [
   {
@@ -40,6 +42,7 @@ const fallbackStats = [
 ];
 
 export function DownloadsPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'downloads']);
   const [pageData, setPageData] = useState(() => getCachedHeroData('downloads_page'));
   const [bannerReady, setBannerReady] = useState(() => Boolean(getCachedHeroData('downloads_page')));
   const [downloadsList, setDownloadsList] = useState([]);
@@ -64,6 +67,7 @@ export function DownloadsPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('page');
       });
 
     // Fetch live Downloads items
@@ -81,8 +85,11 @@ export function DownloadsPage() {
         console.error('Error fetching downloads from Sanity:', err);
         setDownloadsList(downloadsData);
         setLoading(false);
+      })
+      .finally(() => {
+        markTaskCompleted('downloads');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   const renderStatIcon = (iconName) => {
     switch (iconName) {
@@ -202,6 +209,8 @@ export function DownloadsPage() {
     pageData?.statsCards && pageData.statsCards.length > 0
       ? pageData.statsCards
       : fallbackStats;
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f7f5] text-slate-800">

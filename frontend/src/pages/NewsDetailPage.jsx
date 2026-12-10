@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
   Home, ChevronRight, Calendar, Clock, MapPin, ArrowLeft, ArrowUpRight, 
-  Share2, Tag, CheckCircle2, Bookmark, Loader2, Sparkles 
+  Share2, Tag, CheckCircle2, Bookmark, Sparkles
 } from 'lucide-react';
 import { newsData } from '../data/newsData';
 import { sanityClient, ALL_NEWS_QUERY } from '../sanityClient';
+import { LoadingScreen } from '../components/common/LoadingScreen';
 
 export function NewsDetailPage() {
   const { id } = useParams();
@@ -21,7 +22,8 @@ export function NewsDetailPage() {
       ) || null
     );
   });
-  const [loading, setLoading] = useState(!article);
+  const [loadedArticleId, setLoadedArticleId] = useState(null);
+  const loading = loadedArticleId !== id;
   const [relatedNews, setRelatedNews] = useState([]);
 
   useEffect(() => {
@@ -46,7 +48,6 @@ export function NewsDetailPage() {
 
           if (found) {
             setArticle(found);
-            setLoading(false);
           } else {
             const staticFound = newsData.find(
               (n) =>
@@ -58,15 +59,14 @@ export function NewsDetailPage() {
             if (staticFound) {
               setArticle(staticFound);
             }
-            setLoading(false);
           }
-        } else {
-          setLoading(false);
         }
       })
       .catch((err) => {
         console.error('Error fetching news from Sanity for detail page:', err);
-        setLoading(false);
+      })
+      .finally(() => {
+        setLoadedArticleId(id);
       });
   }, [id]);
 
@@ -81,12 +81,7 @@ export function NewsDetailPage() {
   }, [article, allNews]);
 
   if (loading || !article) {
-    return (
-      <div className="w-full min-h-screen bg-[#f7faf7] text-slate-800 pt-32 pb-20 px-6 flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-8 h-8 text-[#00684a] animate-spin" />
-        <p className="text-slate-600 text-sm font-semibold">Loading article details...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   const heroImage =

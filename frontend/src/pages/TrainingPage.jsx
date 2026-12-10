@@ -12,6 +12,8 @@ import {
   ALL_TRAINEE_STORIES_QUERY 
 } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 // Helper to render icon for stat cards
 function renderStatIcon(iconName) {
@@ -66,6 +68,7 @@ export function TrainingPage() {
   const [programsList, setProgramsList] = useState(trainingProgramsData);
   const [storiesList, setStoriesList] = useState(traineeStoriesData);
   const [selectedProgram, setSelectedProgram] = useState(null);
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'programs', 'stories']);
 
   // Close modal on Escape key
   useEffect(() => {
@@ -93,6 +96,7 @@ export function TrainingPage() {
       })
       .finally(() => {
         setBannerReady(true);
+        markTaskCompleted('page');
       });
 
     // 2. Fetch Training Programs
@@ -105,6 +109,9 @@ export function TrainingPage() {
       })
       .catch((err) => {
         console.error('Error fetching Training programs from Sanity:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('programs');
       });
 
     // 3. Fetch Trainee Stories
@@ -117,8 +124,11 @@ export function TrainingPage() {
       })
       .catch((err) => {
         console.error('Error fetching Trainee stories from Sanity:', err);
+      })
+      .finally(() => {
+        markTaskCompleted('stories');
       });
-  }, []);
+  }, [markTaskCompleted]);
 
   // Compute category filters dynamically
   const categories = [
@@ -165,6 +175,8 @@ export function TrainingPage() {
   const ctaButtonLink = pageData?.ctaButtonLink || '/contact';
   const ctaSecondaryButtonText = pageData?.ctaSecondaryButtonText || 'Download Course Material & Guides';
   const ctaSecondaryButtonLink = pageData?.ctaSecondaryButtonLink || '/downloads';
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f8f5] text-slate-800">

@@ -7,6 +7,8 @@ import {
 import { galleryData } from '../data/galleryData';
 import { sanityClient, GALLERY_PAGE_QUERY, ALL_GALLERY_QUERY } from '../sanityClient';
 import { getCachedHeroData, setCachedHeroData } from '../utils/heroBannerCache';
+import { LoadingScreen } from '../components/common/LoadingScreen';
+import { useLoadingTasks } from '../hooks/useLoadingTasks';
 
 // Helper to check if a URL points to an uploaded video file (e.g. Sanity asset, mp4, mov, webm)
 function isDirectVideoFile(url) {
@@ -92,6 +94,7 @@ function getMediaList(item) {
 }
 
 export function GalleryPage() {
+  const { isLoading, markTaskCompleted } = useLoadingTasks(['page', 'gallery']);
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeFormat, setActiveFormat] = useState('all'); // 'all', 'image', 'video'
   const [searchQuery, setSearchQuery] = useState('');
@@ -118,15 +121,21 @@ export function GalleryPage() {
         }
       })
       .catch((err) => console.error('Error fetching gallery banner:', err))
-      .finally(() => setBannerReady(true));
+      .finally(() => {
+        setBannerReady(true);
+        markTaskCompleted('page');
+      });
 
     // Fetch Gallery Items from Sanity
     sanityClient.fetch(ALL_GALLERY_QUERY).then((res) => {
       if (res && res.length > 0) {
         setItems(res);
       }
-    }).catch((err) => console.error('Error fetching gallery items:', err));
-  }, []);
+    }).catch((err) => console.error('Error fetching gallery items:', err))
+      .finally(() => {
+        markTaskCompleted('gallery');
+      });
+  }, [markTaskCompleted]);
 
   // Keyboard navigation for modal
   useEffect(() => {
@@ -212,6 +221,8 @@ export function GalleryPage() {
   // Active album media list
   const activeMediaList = selectedCard ? getMediaList(selectedCard) : [];
   const currentMedia = activeMediaList[activeMediaIndex] || activeMediaList[0];
+
+  if (isLoading) return <LoadingScreen />;
 
   return (
     <div className="w-full min-h-screen bg-[#f4f8f5] text-slate-800">
