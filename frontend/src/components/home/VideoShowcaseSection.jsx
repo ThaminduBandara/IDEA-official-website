@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Play, Pause, Volume2, VolumeX, Flame,
@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { sanityClient, MOBILE_KITCHEN_AD_QUERY } from '../../sanityClient';
 
-export function VideoShowcaseSection() {
+export function VideoShowcaseSection({ onContentLoaded }) {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
   
@@ -23,8 +23,11 @@ export function VideoShowcaseSection() {
       .then((data) => {
         if (data) setAdData(data);
       })
-      .catch((err) => console.error('Error fetching mobile kitchen ad from Sanity:', err));
-  }, []);
+      .catch((err) => console.error('Error fetching mobile kitchen ad from Sanity:', err))
+      .finally(() => {
+        onContentLoaded?.('mobileKitchen');
+      });
+  }, [onContentLoaded]);
 
   // Resilient fallback values matching current design
   const badge = adData?.badge || 'Product Spotlight • නවතම ජංගම මුළුතැන්ගෙය';

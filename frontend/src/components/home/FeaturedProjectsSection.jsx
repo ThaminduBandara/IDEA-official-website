@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Users, Calendar, ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react';
 import { sanityClient, ALL_PROJECTS_QUERY } from '../../sanityClient';
@@ -61,7 +61,7 @@ const defaultProjects = [
   }
 ];
 
-export function FeaturedProjectsSection() {
+export function FeaturedProjectsSection({ onContentLoaded }) {
   const [projects, setProjects] = useState(defaultProjects);
   const [activeIndex, setActiveIndex] = useState(1);
   const [touchStart, setTouchStart] = useState(null);
@@ -94,8 +94,11 @@ export function FeaturedProjectsSection() {
       })
       .catch((err) => {
         console.error('Error fetching featured projects from Sanity:', err);
+      })
+      .finally(() => {
+        onContentLoaded?.('projects');
       });
-  }, []);
+  }, [onContentLoaded]);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % projects.length);

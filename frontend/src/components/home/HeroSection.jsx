@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, Sparkles, Award, ShieldCheck, HeartHandshake, Trees, Flame, Zap, 
@@ -61,7 +61,7 @@ const DEFAULT_SLIDES = [
   }
 ];
 
-export function HeroSection() {
+export function HeroSection({ onContentLoaded }) {
   const [slides, setSlides] = useState(() => getCachedHeroData('home_hero_slides') || []);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlideIndex, setPrevSlideIndex] = useState(0);
@@ -92,10 +92,12 @@ export function HeroSection() {
       } catch (err) {
         console.warn('Using default hero slides fallback:', err);
         setSlides((prev) => (prev.length > 0 ? prev : DEFAULT_SLIDES));
+      } finally {
+        onContentLoaded?.('hero');
       }
     }
     fetchHeroSlides();
-  }, []);
+  }, [onContentLoaded]);
 
   // Auto-play slideshow timer
   useEffect(() => {

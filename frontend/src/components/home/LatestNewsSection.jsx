@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Calendar, MapPin, ArrowRight, ArrowUpRight, Sparkles, Briefcase, 
@@ -69,7 +69,7 @@ const defaultBannerItems = [
   }
 ];
 
-export function LatestNewsSection() {
+export function LatestNewsSection({ onContentLoaded }) {
   const [bannerItems, setBannerItems] = useState(defaultBannerItems);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -99,8 +99,11 @@ export function LatestNewsSection() {
       })
       .catch((err) => {
         console.error('Error fetching latest news from Sanity for Home Page:', err);
+      })
+      .finally(() => {
+        onContentLoaded?.('news');
       });
-  }, []);
+  }, [onContentLoaded]);
 
   // Auto-slide interval (5 seconds)
   useEffect(() => {
